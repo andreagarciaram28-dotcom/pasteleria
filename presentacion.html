@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastelería | Proyecto Integrador PSOW</title>
+<style>
+:root{--rosa:#6f4e37;--rosa-osc:#4b3621;--crema:#f7efe6;--texto:#2d2220;--gris:#7a6a60;--borde:#e6d5c3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--crema);color:var(--texto);line-height:1.6}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#4b3621,#8b5e3c);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.nav strong{font-size:1.15rem}
+.nav a{color:#fff;text-decoration:none;margin-left:16px;font-weight:600;font-size:.92rem}
+.nav a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+.hero{padding:70px 0 50px;text-align:center}
+.pill{display:inline-block;background:#f3e6d8;color:var(--rosa-osc);padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:18px 0 12px;line-height:1.1}
+.hero h1 span{color:var(--rosa)}
+.hero p{max-width:680px;margin:auto;color:var(--gris);font-size:1.1rem}
+.btns{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.95rem}
+.btn-p{background:var(--rosa);color:#fff;box-shadow:0 6px 18px rgba(111,78,55,.3)}
+.btn-s{background:#fff;color:var(--rosa-osc);border:1px solid var(--borde)}
+section{padding:50px 0;border-top:1px solid var(--borde)}
+h2{font-size:1.8rem;margin-bottom:6px}
+.sub{color:var(--gris);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.06);border:1px solid var(--borde)}
+.card h3{color:var(--rosa-osc);margin-bottom:8px;font-size:1.1rem}
+.card ul{padding-left:18px}
+.card li{margin-bottom:6px;font-size:.95rem}
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.box{background:#fff;border:2px solid var(--rosa);border-radius:12px;padding:14px 18px;font-weight:700;text-align:center;min-width:170px}
+.box small{display:block;font-weight:400;color:var(--gris);font-size:.8rem}
+.arrow{color:var(--rosa);font-size:1.5rem;font-weight:700}
+.er{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tabla{background:#fff;border-radius:10px;border:1px solid var(--borde);overflow:hidden}
+.tabla h4{background:var(--rosa);color:#fff;padding:9px 12px;font-size:.95rem}
+.tabla div{padding:6px 12px;font-size:.88rem;border-bottom:1px solid #f1e6dc;font-family:Consolas,monospace}
+.tabla div:last-child{border-bottom:0}
+.pk{color:var(--rosa-osc);font-weight:700}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.step{flex:1;min-width:130px;padding:12px;text-align:center;border-radius:10px;background:#efe8e1;color:var(--gris);font-weight:600;cursor:pointer;border:2px solid transparent}
+.step.on{background:#f3e6d8;color:var(--rosa-osc);border-color:var(--rosa)}
+.estado-box{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:20px;min-height:90px}
+table.mini{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}
+table.mini th,table.mini td{text-align:left;padding:9px;border-bottom:1px solid #f1e6dc}
+table.mini th{background:#f3e6d8;color:var(--rosa-osc)}
+footer{text-align:center;padding:26px;color:var(--gris);font-size:.9rem;border-top:1px solid var(--borde)}
+@media(max-width:600px){.nav a{margin-left:10px}.hero{padding:50px 0 30px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <strong>🎂 Pastelería</strong>
+    <nav>
+      <a href="#problema">Problema</a>
+      <a href="#requisitos">Requisitos</a>
+      <a href="#arquitectura">Arquitectura</a>
+      <a href="#bd">Base de datos</a>
+      <a href="#demo">Demo</a>
+      <a href="#seguridad">Seguridad</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero wrap">
+  <span class="pill">Proyecto Integrador · PSOW</span>
+  <h1>Pastelería <span>en línea</span></h1>
+  <p>Una aplicación web para que una pastelería muestre su catálogo, reciba pedidos con carrito y dé seguimiento a cada uno desde un panel de administración.</p>
+  <div class="btns">
+    <a class="btn btn-p" href="index.php">Ver catálogo</a>
+    <a class="btn btn-s" href="login.php">Panel de administración</a>
+  </div>
+</div>
+
+<section id="problema">
+  <div class="wrap">
+    <h2>1. El problema</h2>
+    <p class="sub">Por qué una pastelería necesita un sistema propio.</p>
+    <div class="grid">
+      <div class="card"><h3>Pedidos por varios canales</h3><p>WhatsApp, llamadas y mostrador. Se pierden o se confunden.</p></div>
+      <div class="card"><h3>Catálogo desactualizado</h3><p>Los precios cambian y los clientes preguntan lo que ya está en una lista vieja.</p></div>
+      <div class="card"><h3>Sin seguimiento</h3><p>No hay forma rápida de saber qué pedidos son para hoy ni en qué estado van.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="requisitos">
+  <div class="wrap">
+    <h2>2. Requerimientos y diseño</h2>
+    <p class="sub">A quién le sirve el sistema y qué debe hacer.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Doña Mary · dueña</h3>
+        <p>Quiere ver los pedidos del día, actualizar el catálogo y cambiar el estado de cada pedido sin ser técnica.</p>
+      </div>
+      <div class="card">
+        <h3>Carlos · cliente</h3>
+        <p>Quiere ver los productos con precio, armar su pedido desde el celular y saber que quedó registrado.</p>
+      </div>
+      <div class="card">
+        <h3>Historias de usuario</h3>
+        <ul>
+          <li>Ver catálogo filtrado por categoría.</li>
+          <li>Agregar, cambiar y quitar productos del carrito.</li>
+          <li>Confirmar pedido con fecha de entrega y número único.</li>
+          <li>Iniciar sesión como administradora.</li>
+          <li>Cambiar el estado del pedido paso a paso.</li>
+          <li>Desactivar productos sin perder historial.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:18px">
+      <div class="card"><h3>✅ Sí incluye</h3><p>Catálogo, carrito, pedidos, login de administradora, CRUD de productos y cambio de estado.</p></div>
+      <div class="card"><h3>❌ Queda fuera</h3><p>Pagos en línea, envíos, facturación, notificaciones y cuentas de cliente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="arquitectura">
+  <div class="wrap">
+    <h2>3. Arquitectura</h2>
+    <p class="sub">Cómo viaja una petición desde el navegador hasta la base de datos.</p>
+    <div class="flow">
+      <div class="box">Navegador<small>Muestra HTML</small></div>
+      <span class="arrow">→</span>
+      <div class="box">Apache + PHP<small>Valida y procesa</small></div>
+      <span class="arrow">→</span>
+      <div class="box">MySQL / MariaDB<small>Guarda los datos</small></div>
+    </div>
+    <div class="grid" style="margin-top:26px">
+      <div class="card"><h3>Stack</h3>
+        <table class="mini">
+          <tr><th>Tecnología</th><th>Por qué</th></tr>
+          <tr><td>PHP 8</td><td>Lenguaje del curso, sin frameworks extra</td></tr>
+          <tr><td>MySQL / MariaDB</td><td>Datos relacionados (pedidos y productos)</td></tr>
+          <tr><td>XAMPP</td><td>Apache, PHP y MySQL en un solo paquete</td></tr>
+          <tr><td>GitHub</td><td>Control de versiones y entrega</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bd">
+  <div class="wrap">
+    <h2>4. Modelo entidad-relación</h2>
+    <p class="sub">Cuatro tablas. Un pedido tiene muchos detalles; un producto aparece en muchos detalles.</p>
+    <div class="er">
+      <div class="tabla"><h4>usuarios</h4>
+        <div><span class="pk">id</span> PK</div><div>nombre</div><div>email</div><div>password_hash</div></div>
+      <div class="tabla"><h4>productos</h4>
+        <div><span class="pk">id</span> PK</div><div>nombre</div><div>descripcion</div><div>categoria</div><div>precio</div><div>imagen</div><div>activo</div></div>
+      <div class="tabla"><h4>pedidos</h4>
+        <div><span class="pk">id</span> PK</div><div>numero</div><div>cliente_nombre</div><div>cliente_telefono</div><div>fecha_entrega</div><div>total</div><div>estado</div></div>
+      <div class="tabla"><h4>pedido_detalle</h4>
+        <div><span class="pk">id</span> PK</div><div>pedido_id → pedidos</div><div>producto_id → productos</div><div>nombre_producto</div><div>precio_unitario</div><div>cantidad</div></div>
+    </div>
+    <p class="sub" style="margin-top:16px">Dato clave: <code>pedido_detalle</code> guarda el nombre y el precio al momento de la compra, así un cambio de precio no altera pedidos anteriores.</p>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>5. Demo: estados del pedido</h2>
+    <p class="sub">Haz clic en cada paso para ver qué significa. Esto complementa la demo en vivo de la app.</p>
+    <div class="steps">
+      <div class="step on" onclick="setEstado('pendiente',this)">Pendiente</div>
+      <div class="step" onclick="setEstado('en_preparacion',this)">En preparación</div>
+      <div class="step" onclick="setEstado('listo',this)">Listo</div>
+      <div class="step" onclick="setEstado('entregado',this)">Entregado</div>
+    </div>
+    <div class="estado-box" id="estadoTxt">Recién recibido. La dueña lo ve en el panel de pedidos.</div>
+    <p class="sub" style="margin-top:14px">El panel solo permite avanzar un estado a la vez, así no se puede saltar de pendiente a entregado.</p>
+  </div>
+</section>
+
+<section id="seguridad">
+  <div class="wrap">
+    <h2>6. Seguridad y retos</h2>
+    <p class="sub">Medidas aplicadas y lo que aprendimos.</p>
+    <div class="grid">
+      <div class="card"><h3>Consultas preparadas</h3><p>PDO con parámetros para evitar SQL Injection.</p></div>
+      <div class="card"><h3>Escape de HTML</h3><p><code>htmlspecialchars</code> contra XSS.</p></div>
+      <div class="card"><h3>Contraseñas con hash</h3><p><code>password_hash</code> y <code>password_verify</code>.</p></div>
+      <div class="card"><h3>Precio desde la base</h3><p>El servidor calcula el total; el formulario no lo decide.</p></div>
+      <div class="card"><h3>Control de acceso</h3><p>Las páginas de admin redirigen si no hay sesión.</p></div>
+      <div class="card"><h3>Retos</h3><p>Configurar XAMPP (puerto 3306 y contraseña de root) y entender sesiones y conexión a la base.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>7. Conclusiones</h2>
+    <p class="sub">Lo logrado y lo que sigue.</p>
+    <div class="grid">
+      <div class="card"><h3>Logrado</h3><p>Un flujo completo: catálogo, carrito, pedido, seguimiento y administración.</p></div>
+      <div class="card"><h3>Próximos pasos</h3><p>Protección CSRF, subida de fotos, cuentas de cliente y despliegue con HTTPS.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Pastelería</strong> · Tu nombre · Ingeniería en Tecnologías Computacionales (UV Poza Rica)
+</footer>
+
+<script>
+const estados = {
+  pendiente: "Recién recibido. La dueña lo ve en el panel de pedidos.",
+  en_preparacion: "La pastelería ya está trabajando en el pedido.",
+  listo: "El pedido está terminado y esperando al cliente.",
+  entregado: "Pedido entregado. Ya no admite más cambios de estado."
+};
+function setEstado(clave, boton) {
+  document.querySelectorAll('.step').forEach(b => b.classList.remove('on'));
+  boton.classList.add('on');
+  document.getElementById('estadoTxt').textContent = estados[clave];
+}
+</script>
+</body>
+</html>
